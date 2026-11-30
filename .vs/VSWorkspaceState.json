@@ -1,8 +1,9 @@
 {
   "ExpandedNodes": [
     "",
+    "\\Domain",
     "\\ProjectC#"
   ],
-  "SelectedNode": "\\ProjectC#\\Program.cs",
+  "SelectedNode": "\\Domain\\Entities",
   "PreviewInSolutionExplorer": false
 }
