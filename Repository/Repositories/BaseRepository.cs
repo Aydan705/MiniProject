@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Domain.Entities;
+﻿using Domain.Entities;
 using Repository.Data;
 using Repository.Repositories.IRepositories;
 
@@ -23,9 +20,9 @@ namespace Repository.Repositories
             _context._datas.Add(entity);
         }
 
-        public void Delete(int id)
+        public void Delete(T entity)
         {
-            var data = _context._datas.FirstOrDefault(x => x.Id == id);
+            var data = _context._datas.FirstOrDefault(x => x.Id == entity.Id);
             _context ._datas.Remove(data);
         }
 

@@ -3,8 +3,10 @@
     "",
     "\\Domain",
     "\\Domain\\Entities",
-    "\\ProjectC#"
+    "\\ProjectC#",
+    "\\Service",
+    "\\Service\\Services"
   ],
-  "SelectedNode": "\\Domain\\Entities\\Product.cs",
+  "SelectedNode": "\\Service\\Services\\ProductService.cs",
   "PreviewInSolutionExplorer": false
 }

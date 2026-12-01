@@ -13,3 +13,11 @@ C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\obj\Debug\net9
 C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\obj\Debug\net9.0\ProjectC#.pdb
 C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\obj\Debug\net9.0\ProjectC#.genruntimeconfig.cache
 C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\obj\Debug\net9.0\ref\ProjectC#.dll
+C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\bin\Debug\net9.0\Domain.dll
+C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\bin\Debug\net9.0\Repository.dll
+C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\bin\Debug\net9.0\Service.dll
+C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\bin\Debug\net9.0\Service.pdb
+C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\bin\Debug\net9.0\Domain.pdb
+C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\bin\Debug\net9.0\Repository.pdb
+C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\obj\Debug\net9.0\ProjectC#.csproj.AssemblyReference.cache
+C:\Users\aydannm\Desktop\Tse101\MiniProjectC#\ProjectC#\ProjectC#\obj\Debug\net9.0\ProjectC#.csproj.Up2Date
