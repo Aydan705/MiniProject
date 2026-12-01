@@ -9,9 +9,9 @@ namespace Service.Helpers.Enums
     public enum Operation
     {
         CategoryCreate = 1,
+        CategoryDelete,
         CategoryGetAll,
         CategoryGetById,
-        CategoryDelete,
         CategoryUpdate,
         ProductCreate,
         ProductGetAll,
