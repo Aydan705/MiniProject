@@ -1,12 +1,11 @@
 {
   "ExpandedNodes": [
     "",
-    "\\Domain",
     "\\Domain\\Entities",
-    "\\ProjectC#",
-    "\\Service",
-    "\\Service\\Services"
+    "\\Repository\\Data",
+    "\\Service\\Services",
+    "\\Service\\Services\\IServices"
   ],
-  "SelectedNode": "\\Service\\Services\\ProductService.cs",
+  "SelectedNode": "\\Service",
   "PreviewInSolutionExplorer": false
 }
