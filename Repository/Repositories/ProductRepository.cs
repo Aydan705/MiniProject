@@ -3,7 +3,24 @@ using Repository.Repositories.IRepositories;
 
 namespace Repository.Repositories
 {
-    public class ProductRepository :BaseRepository<Product>, IProductRepository
+    public class ProductRepository : BaseRepository<Product>, IProductRepository
     {
+        public List<Product> FilterProductsByCategoryName(string categoryName)
+        {
+            var data = GetAll().Where(x => x.Category.Name == categoryName).ToList();
+            return data;
+        }
+
+        public List<Product> SearchProductsByName(string name)
+        {
+            var data = GetAll().Where(x => x.Name.ToLower().Contains(name.ToLower())).ToList();
+            return data;
+        }
+
+        public List<Product> SortProductsByPrice()
+        {
+            var data = GetAll().OrderBy(x => x.Price).ToList();
+            return data;
+        }
     }
 }

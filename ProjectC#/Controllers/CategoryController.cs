@@ -24,36 +24,42 @@ namespace ProjectC_.Controllers
 
                 Console.WriteLine("Category created successfully.");
             }
-            catch (ArgumentNullException ex)
-            {
-                Console.WriteLine($"Error creating category: {ex.Message}");
-            }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error creating category: {ex.Message}");
             }
         }
-        public void Delete(int? id)
+        public void Delete()
         {
             try
             {
-                Console.WriteLine("Please enter the id you want to delete");
-                int categoryId = int.Parse(Console.ReadLine());
+                if (!ConsoleInputHelper.TryReadPositiveId("Enter the category ID to delete (0 to go back): ", out int categoryId))
+                {
+                    return;
+                }
                 _categoryService.Delete(categoryId);
-            }
-            catch(ArgumentNullException ex)
-            {
-                Console.WriteLine($"Error deleting category: {ex.Message}");
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error deleting category: {ex.Message}");
             }
         }
-        //public Category GetById(int id)
-        //{
-        //    return _categoryService.GetById(id);
-        //}
+        public Category? GetById()
+        {
+            try
+            {
+                if (!ConsoleInputHelper.TryReadPositiveId("Enter the category ID to get (0 to go back): ", out int categoryId))
+                {
+                    return null;
+                }
+                return _categoryService.GetById(categoryId);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error retrieving category: {ex.Message}");
+                return null;
+            }
+        }
 
         public List<Category> GetAll()
         {
@@ -67,5 +73,61 @@ namespace ProjectC_.Controllers
                 return new List<Category>();
             }
         }
+        public void Update()
+        {
+            try
+            {
+                if (!ConsoleInputHelper.TryReadPositiveId("Enter the category ID to update: ", out int categoryId))
+                {
+                    return;
+                }
+                Console.WriteLine("Please enter the new name for the category");
+                var name = Console.ReadLine();
+                Category category = new Category { Name = name };
+                _categoryService.Update(categoryId, category);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error updating category: {ex.Message}");
+            }
+        }
+        public Category? SearchCategoriesByName()
+        {
+            try
+            {
+                Console.WriteLine("Please enter the category name to search for:");
+                var name = Console.ReadLine();
+                return _categoryService.SearchCategoriesByName(name);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error searching category: {ex.Message}");
+                return null;
+            }
+        }
+        public List<Category> SortCategoriesByName()
+        {
+            try
+            {
+                return _categoryService.SortCategoriesByName();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error sorting categories: {ex.Message}");
+                return new List<Category>();
+            }
+        }
+        //private static bool TryReadPositiveId(string prompt, out int id)
+        //{
+        //    Console.Write(prompt);
+
+        //    if (int.TryParse(Console.ReadLine(), out id) && id > 0)
+        //    {
+        //        return true;
+        //    }
+
+        //    Console.WriteLine("Please enter a positive whole number.");
+        //    return false;
+        //}
     }
 }

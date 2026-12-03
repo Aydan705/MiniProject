@@ -37,6 +37,10 @@ namespace Service.Services
 
         public List<Category> GetAll()
         {
+            if (_categoryRepository.GetAll().Count == 0)
+            {
+                throw new NotFoundException("No categories found.");
+            }
             return _categoryRepository.GetAll();
         }
 
@@ -53,5 +57,51 @@ namespace Service.Services
             }
             return data;
         }
-    }
+
+        public Category SearchCategoriesByName(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentNullException(nameof(name), "Category name has not been entered.");
+            }
+            var data = _categoryRepository.SearchCategoriesByName(name);
+            if (data == null)
+            {
+                throw new NotFoundException($"Category with name {name} not found.");
+            }
+            return data;
+        }
+
+        public List<Category> SortCategoriesByName()
+        {
+            if (_categoryRepository.GetAll().Count == 0)
+            {
+                throw new NotFoundException("No categories found.");
+            }
+            return _categoryRepository.SortCategoriesByName();
+        }
+
+        public void Update(int? id, Category category)
+        {
+            if (id == null)
+            {
+                throw new ArgumentNullException(nameof(id), "CategoryId has not been entered.");
+            }
+            if (category == null)
+            {
+                throw new ArgumentNullException(nameof(category), "Category has not been entered.");
+            }
+            var data = _categoryRepository.GetById(id.Value);
+            if (data == null)
+            {
+                throw new NotFoundException($"Category with Id {id.Value} not found.");
+            }
+
+            else
+            {
+                data.Name = category.Name;
+                _categoryRepository.Update(data);
+            }
+        }
+    }   
 }
