@@ -35,8 +35,13 @@ namespace Service.Services
             }
         }
 
+
         public List<Product> GetAll()
         {
+            if (_productRepository.GetAll().Count == 0)
+            {
+                throw new NotFoundException("No products found.");
+            }
             return _productRepository.GetAll();
         }
 
@@ -52,6 +57,56 @@ namespace Service.Services
                 throw new NotFoundException($"Product with Id {id.Value} not found.");
             }
             return data;
+        }
+
+        public List<Product> SearchProductsByName(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentException("Product name cannot be null or empty.", nameof(name));
+            }
+            else if (name.Length < 3)
+            {
+                throw new ArgumentException("Product name must be at least 3 characters long.", nameof(name));
+            }
+            var products = _productRepository.SearchProductsByName(name);
+            if (products == null || products.Count == 0)
+            {
+                throw new NotFoundException($"No products found with the name '{name}'.");
+            }
+            return products;
+        }
+        public List<Product> FilterProductsByCategoryName(string categoryName)
+        {
+            if (string.IsNullOrWhiteSpace(categoryName))
+            {
+                throw new ArgumentException("Category name cannot be null or empty.", nameof(categoryName));
+            }
+            else if (categoryName.Length < 3)
+            {
+                throw new ArgumentException("Category name must be at least 3 characters long.", nameof(categoryName));
+            }
+            var products = _productRepository.FilterProductsByCategoryName(categoryName);
+            if (products == null || products.Count == 0)
+            {
+                throw new NotFoundException($"No products found for the category '{categoryName}'.");
+            }
+            return products;
+        }
+
+        public List<Product> SortProductsByPrice()
+        {
+            var products = _productRepository.SortProductsByPrice();
+            if (products == null || products.Count == 0)
+            {
+                throw new NotFoundException("No products found to sort by price.");
+            }
+            return products;
+        }
+
+        public void Update(int? id, Product product)
+        {
+            throw new NotImplementedException();
         }
     }
 }

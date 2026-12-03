@@ -1,6 +1,4 @@
-﻿
-using Domain.Entities;
-using ProjectC_.Controllers;
+﻿using ProjectC_.Controllers;
 using Service.Helpers.Enums;
 
 CategoryController categoryController = new CategoryController();
@@ -16,7 +14,7 @@ while (true)
             categoryController.Create();
             break;
         case (int)Operation.CategoryDelete://2
-            categoryController.Delete(null);
+            categoryController.Delete();
             break;
         case (int)Operation.CategoryGetAll://3
             var categories = categoryController.GetAll();
@@ -30,7 +28,7 @@ while (true)
             break;
 
         case (int)Operation.ProductDelete://7
-            productController.Delete(null);
+            productController.Delete();
             break;
         case (int)Operation.ProductGetAll://8
             var products = productController.GetAll();

@@ -37,9 +37,9 @@ namespace Repository.Repositories
             return data;
         }
 
-        //public void Update(T entity)
-        //{
-        //    throw new NotImplementedException();
-        //}
+        public void Update(T entity)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
