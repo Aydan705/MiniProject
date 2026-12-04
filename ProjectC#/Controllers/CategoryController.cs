@@ -7,9 +7,9 @@ namespace ProjectC_.Controllers
     public class CategoryController
     {
         private readonly ICategoryService _categoryService;
-        public CategoryController()
+        public CategoryController(ICategoryService categoryService)
         {
-            _categoryService = new CategoryService();
+            _categoryService = categoryService;
         }
 
         public void Create()
@@ -117,17 +117,5 @@ namespace ProjectC_.Controllers
                 return new List<Category>();
             }
         }
-        //private static bool TryReadPositiveId(string prompt, out int id)
-        //{
-        //    Console.Write(prompt);
-
-        //    if (int.TryParse(Console.ReadLine(), out id) && id > 0)
-        //    {
-        //        return true;
-        //    }
-
-        //    Console.WriteLine("Please enter a positive whole number.");
-        //    return false;
-        //}
     }
 }

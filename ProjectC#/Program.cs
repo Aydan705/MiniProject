@@ -1,15 +1,19 @@
 ﻿using ProjectC_.Controllers;
 using Service.Helpers.Enums;
+using Service.Services;
 
-CategoryController categoryController = new CategoryController();
-ProductController productController = new ProductController();
+//CategoryController categoryController = new CategoryController();
+//ProductController productController = new ProductController();
 
+var categoryService = new CategoryService();
+var categoryController = new CategoryController(categoryService);
+var productController = new ProductController(categoryService);
 while (true)
 {
     GetMainMenu();
     Console.Write("Please select an option: ");
 
-    if (!int.TryParse(Console.ReadLine(), out int mainOption))
+    if (!int.TryParse(Console.ReadLine().Trim(), out int mainOption))
     {
         Console.WriteLine("Please enter a valid number.");
         continue;
@@ -32,7 +36,7 @@ while (true)
             {
                 GetCategoryMenu();
                 Console.Write("Please select an option: ");
-                if (!int.TryParse(Console.ReadLine(), out int categoryOption))
+                if (!int.TryParse(Console.ReadLine().Trim(), out int categoryOption))
                 {
                     Console.WriteLine("Please enter a valid number.");
                     continue;
@@ -97,7 +101,7 @@ while (true)
             {
                 GetProductMenu();
                 Console.Write("Please select an option: ");
-                if (!int.TryParse(Console.ReadLine(), out int productOption))
+                if (!int.TryParse(Console.ReadLine().Trim(), out int productOption))
                 {
                     Console.WriteLine("Please enter a valid number.");
                     continue;

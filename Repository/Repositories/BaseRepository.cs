@@ -39,7 +39,12 @@ namespace Repository.Repositories
 
         public void Update(T entity)
         {
-            throw new NotImplementedException();
+            var data = _context._datas.FirstOrDefault(x => x.Id == entity.Id);
+            if (data != null)
+            {
+                int index = _context._datas.IndexOf(data);
+                _context._datas[index] = entity;
+            }
         }
     }
 }
