@@ -1,11 +1,10 @@
 {
   "ExpandedNodes": [
     "",
-    "\\Domain\\Entities",
-    "\\Repository\\Data",
+    "\\Service",
     "\\Service\\Services",
     "\\Service\\Services\\IServices"
   ],
-  "SelectedNode": "\\Service",
+  "SelectedNode": "\\Service\\Services\\CategoryService.cs",
   "PreviewInSolutionExplorer": false
 }
