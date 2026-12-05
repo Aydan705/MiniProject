@@ -1,62 +1,229 @@
 ﻿using ProjectC_.Controllers;
 using Service.Helpers.Enums;
+using Service.Services;
+using System.Xml.Linq;
 
-CategoryController categoryController = new CategoryController();
-ProductController productController = new ProductController();
+//CategoryController categoryController = new CategoryController();
+//ProductController productController = new ProductController();
+
+var categoryService = new CategoryService();
+var productService = new ProductService();
+var categoryController = new CategoryController(categoryService, productService);
+var productController = new ProductController(categoryService, productService);
 while (true)
 {
-    GetMenu();
-    Console.WriteLine("Please select an option : ");
-    int option = int.Parse(Console.ReadLine());
-    switch (option)
+    GetMainMenu();
+    Console.Write("Please select an option: ");
+    var mainInput = Console.ReadLine();
+    if (mainInput is null)
     {
-        case (int)Operation.CategoryCreate://1
-            categoryController.Create();
-            break;
-        case (int)Operation.CategoryDelete://2
-            categoryController.Delete();
-            break;
-        case (int)Operation.CategoryGetAll://3
-            var categories = categoryController.GetAll();
-            foreach (var category in categories)
+        return;
+    }
+    if (!int.TryParse(mainInput, out int mainOption))
+    {
+        Console.WriteLine("Please enter a valid number.");
+        continue;
+    }
+    if (mainOption < 1 || mainOption > 3)
+    {
+        Console.WriteLine("Please select an option from 1 to 3.");
+        continue;
+    }
+
+    if (mainOption == 3)
+    {
+        break;
+    }
+
+    switch (mainOption) 
+    { 
+        case 1:
+            while (true)
             {
-                Console.WriteLine($"Id: {category.Id}, Name: {category.Name}");
+                GetCategoryMenu();
+                Console.Write("Please select an option: ");
+                var input = Console.ReadLine();
+                if (input is null)
+                {
+                    Console.WriteLine("Input cannot be null.");
+                    break;
+                }
+                if (!int.TryParse(input.Trim(), out int categoryOption))
+                {
+                    Console.WriteLine("Please enter a valid number.");
+                    continue;
+                }
+                if (categoryOption < 1 || categoryOption > 8)
+                {
+                    Console.WriteLine("Please select an option from 1 to 8.");
+                    continue;
+                }
+                if (categoryOption == 8)
+                {
+                    break;
+                }
+                switch (categoryOption)
+                {
+                    case (int)CategoryOperations.Create:
+                        categoryController.Create();
+                        break;
+                    case (int)CategoryOperations.Delete:
+                        categoryController.Delete();
+                        break;
+                    case (int)CategoryOperations.GetAll:
+                        var categories = categoryController.GetAll();
+                        foreach (var category in categories)
+                        {
+                            Console.WriteLine($"Id: {category.Id}, Name: {category.Name}");
+                        }
+                        break;
+                    case (int)CategoryOperations.GetById:
+                        var foundCategory = categoryController.GetById();
+                        if (foundCategory is not null)
+                        {
+                            Console.WriteLine($"Id: {foundCategory.Id}, Name: {foundCategory.Name}");
+                        }
+                        break;
+                    case (int)CategoryOperations.Update:
+                        categoryController.Update();
+                        break;
+                    case (int)CategoryOperations.SortByName:
+                        var sortedCategories = categoryController.SortCategoriesByName();
+                        foreach (var category in sortedCategories)
+                        {
+                            Console.WriteLine($"Id: {category.Id}, Name: {category.Name}");
+                        }
+                        break;
+                    case (int)CategoryOperations.SearchByName:
+                        var searchedCategory = categoryController.SearchCategoriesByName();
+                        if (searchedCategory != null)
+                        {
+                            Console.WriteLine($"Id: {searchedCategory.Id}, Name: {searchedCategory.Name}");
+                        }
+                        break;
+                    case 8:
+                        break;
+
+
+                }
             }
             break;
-        case (int)Operation.ProductCreate://6
-            productController.Create();
-            break;
-
-        case (int)Operation.ProductDelete://7
-            productController.Delete();
-            break;
-        case (int)Operation.ProductGetAll://8
-            var products = productController.GetAll();
-            foreach (var product in products)
+        case 2:
+            while (true)
             {
-                Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Price: {product.Price}, CategoryId: {product.CategoryId}");
-            }
-            break;
+                GetProductMenu();
+                Console.Write("Please select an option: ");
+                var input = Console.ReadLine();
+                if (input is null)
+                {
+                    Console.WriteLine("Input cannot be null.");
+                    break;
+                }
+                if (!int.TryParse(input.Trim(), out int productOption))
+                {
+                    Console.WriteLine("Please enter a valid number.");
+                    continue;
+                }
+                if (productOption < 1 || productOption > 9)
+                {
+                    Console.WriteLine("Please select an option from 1 to 9.");
+                    continue;
+                }
+                if (productOption == 9)
+                {
+                    break;
+                }
+                switch (productOption)
+                {
+                    case (int)ProductOperations.Create:
+                        productController.Create();
+                        break;
+                    case (int)ProductOperations.Delete:
+                        productController.Delete();
+                        break;
+                    case (int)ProductOperations.GetAll:
+                        var products = productController.GetAll();
+                        foreach (var product in products)
+                        {
+                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Price: {product.Price}, CategoryId: {product.CategoryId}");
+                        }
+                        break;
+                    case (int)ProductOperations.GetById:
+                        var foundProduct = productController.GetById();
+                        if (foundProduct is not null)
+                        {
+                            Console.WriteLine($"Id: {foundProduct.Id}, Name: {foundProduct.Name}, Price: {foundProduct.Price}, CategoryId: {foundProduct.CategoryId}");
+                        }
+                        break;
+                    case (int)ProductOperations.Update:
+                        productController.Update();
+                        break;
+                    case (int)ProductOperations.SearchByName:
+                        var searchedProducts = productController.SearchProductsByName();
 
-        case 16:
-            Console.WriteLine("Exiting the application.");
-            return;
-        default:
-            Console.WriteLine("Invalid option. Please try again.");
+                        if (searchedProducts == null || searchedProducts.Count == 0)
+                        {
+                            Console.WriteLine("No product found with the given name.");
+                            break;
+                        }
+
+                        foreach (var product in searchedProducts)
+                        {
+                            Console.WriteLine(
+                                $"Id: {product.Id}, Name: {product.Name}, " +
+                                $"Price: {product.Price}, CategoryId: {product.CategoryId}");
+                        }
+                        break;
+                    case (int)ProductOperations.FilterByCategoryName:
+                        var filteredProducts = productController.FilterProductsByCategoryName();
+                        foreach (var product in filteredProducts)
+                        {
+                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Price: {product.Price}, CategoryId: {product.CategoryId}");
+                        }
+                        break;
+                    case (int)ProductOperations.SortByPrice:
+                        var sortedProducts = productController.SortProductsByPrice();
+                        foreach (var product in sortedProducts)
+                        {
+                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Price: {product.Price}, CategoryId: {product.CategoryId}");
+                        }
+                        break;
+                    case 9:
+                        break;
+                }
+            }
             break;
     }
 }
-
-
-static void GetMenu()
+static void GetMainMenu()
+{
+    Console.WriteLine("Please select an option:");
+    Console.WriteLine("1. Category Operations");
+    Console.WriteLine("2. Product Operations");
+    Console.WriteLine("3. Exit");
+}
+static void GetCategoryMenu()
 {
     Console.WriteLine("Please select an option:");
     Console.WriteLine("1. Create Category");
     Console.WriteLine("2. Delete Category");
-    Console.WriteLine("3. Get All Categories");    
-    Console.WriteLine("6. Create Product");
-    Console.WriteLine("7. Delete Product");
-    Console.WriteLine("8. Get All Product");
-    Console.WriteLine("16. Exit");
+    Console.WriteLine("3. Get All Categories");
+    Console.WriteLine("4. Get Category By Id");
+    Console.WriteLine("5. Update Category");
+    Console.WriteLine("6. Sort Category By Name");
+    Console.WriteLine("7. Search Category By Name");
+    Console.WriteLine("8. Back Main Menu");
 }
-
+static void GetProductMenu()
+{
+    Console.WriteLine("Please select an option:");
+    Console.WriteLine("1. Create Product");
+    Console.WriteLine("2. Delete Product");
+    Console.WriteLine("3. Get All Products");
+    Console.WriteLine("4. Get Product By Id");
+    Console.WriteLine("5. Update Product");
+    Console.WriteLine("6. Search Product By Name");
+    Console.WriteLine("7. Filter By Category Name");
+    Console.WriteLine("8. Sort By Product Price");
+    Console.WriteLine("9. Back Main Menu");
+}

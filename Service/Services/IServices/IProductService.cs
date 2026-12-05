@@ -12,5 +12,7 @@ namespace Service.Services.IServices
         List<Product> SearchProductsByName(string name);
         List<Product> FilterProductsByCategoryName(string categoryName);
         List<Product> SortProductsByPrice();
+        bool HasProductsInCategory(int categoryId);
+        void DeleteProductsInCategory(int categoryId);
     }
 }

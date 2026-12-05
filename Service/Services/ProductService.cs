@@ -15,6 +15,7 @@ namespace Service.Services
         }
         public void Create(Product product)
         {
+
             _productRepository.Create(product);
         }
 
@@ -44,7 +45,29 @@ namespace Service.Services
             }
             return _productRepository.GetAll();
         }
-
+        public void Update(int? id, Product product)
+        {
+            if (id == null)
+            {
+                throw new ArgumentNullException(nameof(id), "ProductId has not been entered.");
+            }
+            if(product == null)
+            {
+                throw new ArgumentNullException(nameof(product), "Product object cannot be null.");
+            }
+            var existingProduct = _productRepository.GetById(id.Value);
+            if (existingProduct == null)
+            {
+                throw new NotFoundException($"Product with Id {id.Value} not found.");
+            }
+            else
+            {
+                existingProduct.Name = product.Name;
+                existingProduct.Price = product.Price;
+                existingProduct.CategoryId = product.CategoryId;
+                _productRepository.Update(existingProduct);
+            }
+        }
         public Product GetById(int? id)
         {
             if(id == null)
@@ -82,9 +105,9 @@ namespace Service.Services
             {
                 throw new ArgumentException("Category name cannot be null or empty.", nameof(categoryName));
             }
-            else if (categoryName.Length < 3)
+            else if (categoryName.Length < 2)
             {
-                throw new ArgumentException("Category name must be at least 3 characters long.", nameof(categoryName));
+                throw new ArgumentException("Category name must be at least 2 characters long.", nameof(categoryName));
             }
             var products = _productRepository.FilterProductsByCategoryName(categoryName);
             if (products == null || products.Count == 0)
@@ -103,10 +126,24 @@ namespace Service.Services
             }
             return products;
         }
-
-        public void Update(int? id, Product product)
+        public bool HasProductsInCategory(int categoryId)
         {
-            throw new NotImplementedException();
+            var products = _productRepository.GetAll();
+            return products.Any(p => p.CategoryId == categoryId);
         }
+        public void DeleteProductsInCategory(int categoryId)
+        {
+            var products = _productRepository.GetAll();
+            var productsInCategory = products.Where(p => p.CategoryId == categoryId).ToList();
+            if (productsInCategory.Count == 0)
+            {
+                throw new NotFoundException($"No products found in category with Id {categoryId}.");
+            }
+            foreach (var product in productsInCategory)
+            {
+                _productRepository.Delete(product);
+            }
+        }
+
     }
 }

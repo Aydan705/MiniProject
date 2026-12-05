@@ -7,9 +7,11 @@ namespace ProjectC_.Controllers
     public class ProductController
     {
         private readonly IProductService _productService;
-        public ProductController()
+        private readonly ICategoryService _categoryService;
+        public ProductController(ICategoryService categoryService, IProductService productService)
         {
-            _productService = new ProductService();
+            _productService = productService;
+            _categoryService = categoryService;
         }
         public void Create()
         {
@@ -27,11 +29,13 @@ namespace ProjectC_.Controllers
                 Console.WriteLine("Please enter Category Id");
                 var categoryIdInput = Console.ReadLine();
                 int categoryId;
+
                 if (!int.TryParse(categoryIdInput, out categoryId))
                 {
                     throw new ArgumentException("Invalid category id format.");
                 }
-                _productService.Create(new Product { Name = name, Price = price, CategoryId = categoryId });
+                var category = _categoryService.GetById(categoryId);
+                _productService.Create(new Product { Name = name, Price = price, CategoryId = categoryId, Category = category });
                 Console.WriteLine("Product created successfully.");
             }
             catch (ArgumentNullException ex)

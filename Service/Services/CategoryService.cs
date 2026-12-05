@@ -91,17 +91,22 @@ namespace Service.Services
             {
                 throw new ArgumentNullException(nameof(category), "Category has not been entered.");
             }
-            var data = _categoryRepository.GetById(id.Value);
-            if (data == null)
+            var existingCategory = _categoryRepository.GetById(id.Value);
+            if (existingCategory == null)
             {
                 throw new NotFoundException($"Category with Id {id.Value} not found.");
             }
 
             else
             {
-                data.Name = category.Name;
-                _categoryRepository.Update(data);
+                existingCategory.Name = category.Name;
+                _categoryRepository.Update(existingCategory);
             }
+        }
+        public bool ExistsByName(string name)
+        {
+            return _categoryRepository.GetAll().Any(category =>
+                string.Equals(category.Name, name, StringComparison.OrdinalIgnoreCase));
         }
     }   
 }
