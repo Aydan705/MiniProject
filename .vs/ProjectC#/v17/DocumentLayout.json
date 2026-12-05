@@ -3,24 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{54E497A6-5EB6-482A-865A-9054087E789B}|ProjectC#\\ProjectC#.csproj|c:\\users\\asus vivobook\\desktop\\miniproject\\projectc#\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{54E497A6-5EB6-482A-865A-9054087E789B}|ProjectC#\\ProjectC#.csproj|solutionrelative:projectc#\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{98051FF7-3D72-4DEA-9A3F-371B7F49D96F}|Repository\\Repository.csproj|c:\\users\\asus vivobook\\desktop\\miniproject\\repository\\repositories\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{98051FF7-3D72-4DEA-9A3F-371B7F49D96F}|Repository\\Repository.csproj|solutionrelative:repository\\repositories\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{54E497A6-5EB6-482A-865A-9054087E789B}|ProjectC#\\ProjectC#.csproj|c:\\users\\asus vivobook\\desktop\\miniproject\\projectc#\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{54E497A6-5EB6-482A-865A-9054087E789B}|ProjectC#\\ProjectC#.csproj|solutionrelative:projectc#\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7E064161-922A-459A-A75A-33E8C4FB7DAE}|Service\\Service.csproj|c:\\users\\asus vivobook\\desktop\\miniproject\\service\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7E064161-922A-459A-A75A-33E8C4FB7DAE}|Service\\Service.csproj|solutionrelative:service\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{54E497A6-5EB6-482A-865A-9054087E789B}|ProjectC#\\ProjectC#.csproj|c:\\users\\asus vivobook\\desktop\\miniproject\\projectc#\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{54E497A6-5EB6-482A-865A-9054087E789B}|ProjectC#\\ProjectC#.csproj|solutionrelative:projectc#\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{7E064161-922A-459A-A75A-33E8C4FB7DAE}|Service\\Service.csproj|c:\\users\\asus vivobook\\desktop\\miniproject\\service\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7E064161-922A-459A-A75A-33E8C4FB7DAE}|Service\\Service.csproj|solutionrelative:service\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{54E497A6-5EB6-482A-865A-9054087E789B}|ProjectC#\\ProjectC#.csproj|c:\\users\\asus vivobook\\desktop\\miniproject\\projectc#\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{54E497A6-5EB6-482A-865A-9054087E789B}|ProjectC#\\ProjectC#.csproj|solutionrelative:projectc#\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{7E064161-922A-459A-A75A-33E8C4FB7DAE}|Service\\Service.csproj|c:\\users\\asus vivobook\\desktop\\miniproject\\service\\services\\iservices\\iproductservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7E064161-922A-459A-A75A-33E8C4FB7DAE}|Service\\Service.csproj|solutionrelative:service\\services\\iservices\\iproductservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E064161-922A-459A-A75A-33E8C4FB7DAE}|Service\\Service.csproj|c:\\users\\asus vivobook\\desktop\\miniproject\\service\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E064161-922A-459A-A75A-33E8C4FB7DAE}|Service\\Service.csproj|solutionrelative:service\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E064161-922A-459A-A75A-33E8C4FB7DAE}|Service\\Service.csproj|c:\\users\\asus vivobook\\desktop\\miniproject\\service\\services\\iservices\\icategoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E064161-922A-459A-A75A-33E8C4FB7DAE}|Service\\Service.csproj|solutionrelative:service\\services\\iservices\\icategoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -35,12 +43,64 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "ProductRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Repository\\Repositories\\ProductRepository.cs",
+              "RelativeDocumentMoniker": "Repository\\Repositories\\ProductRepository.cs",
+              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Repository\\Repositories\\ProductRepository.cs",
+              "RelativeToolTip": "Repository\\Repositories\\ProductRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T20:32:33.655Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CategoryService.cs",
+              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Service\\Services\\CategoryService.cs",
+              "RelativeDocumentMoniker": "Service\\Services\\CategoryService.cs",
+              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Service\\Services\\CategoryService.cs",
+              "RelativeToolTip": "Service\\Services\\CategoryService.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T18:48:17.887Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ICategoryService.cs",
+              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Service\\Services\\IServices\\ICategoryService.cs",
+              "RelativeDocumentMoniker": "Service\\Services\\IServices\\ICategoryService.cs",
+              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Service\\Services\\IServices\\ICategoryService.cs",
+              "RelativeToolTip": "Service\\Services\\IServices\\ICategoryService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T18:48:07.283Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\ProjectC#\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "ProjectC#\\Controllers\\ProductController.cs",
+              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\ProjectC#\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "ProjectC#\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAOUAAAAAAAAAAAAkwOEAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T18:08:10.746Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\ProjectC#\\Program.cs",
               "RelativeDocumentMoniker": "ProjectC#\\Program.cs",
               "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\ProjectC#\\Program.cs",
               "RelativeToolTip": "ProjectC#\\Program.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAAAGgAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAJYAAAAAAAAAAAAAAKcAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-05T17:28:50.627Z",
               "EditorCaption": ""
@@ -53,7 +113,7 @@
               "RelativeDocumentMoniker": "Service\\Services\\IServices\\IProductService.cs",
               "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Service\\Services\\IServices\\IProductService.cs",
               "RelativeToolTip": "Service\\Services\\IServices\\IProductService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-05T14:21:07.736Z",
               "EditorCaption": ""
@@ -61,40 +121,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "CategoryService.cs",
-              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Service\\Services\\CategoryService.cs",
-              "RelativeDocumentMoniker": "Service\\Services\\CategoryService.cs",
-              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Service\\Services\\CategoryService.cs",
-              "RelativeToolTip": "Service\\Services\\CategoryService.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAACkAAABEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T11:41:45.523Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
               "Title": "ProductService.cs",
               "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Service\\Services\\ProductService.cs",
               "RelativeDocumentMoniker": "Service\\Services\\ProductService.cs",
               "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\Service\\Services\\ProductService.cs",
               "RelativeToolTip": "Service\\Services\\ProductService.cs",
-              "ViewState": "AgIAAEEAAAAAAAAAAAAmwHYAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABEAAAAAAAAAAAAwwEMAAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T13:45:21.248Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "CategoryController.cs",
-              "DocumentMoniker": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\ProjectC#\\Controllers\\CategoryController.cs",
-              "RelativeDocumentMoniker": "ProjectC#\\Controllers\\CategoryController.cs",
-              "ToolTip": "C:\\Users\\Asus Vivobook\\Desktop\\MiniProject\\ProjectC#\\Controllers\\CategoryController.cs",
-              "RelativeToolTip": "ProjectC#\\Controllers\\CategoryController.cs",
-              "ViewState": "AgIAAMgAAAAAAAAAAAAwwOoAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T17:02:54.601Z",
               "EditorCaption": ""
             }
           ]

@@ -7,7 +7,8 @@ namespace Repository.Repositories
     {
         public List<Product> FilterProductsByCategoryName(string categoryName)
         {
-            var data = GetAll().Where(x => x.Category.Name == categoryName).ToList();
+            // Filter products by category name (case-insensitive)
+            var data = GetAll().Where(x => x.Category.Name.Equals(categoryName, StringComparison.OrdinalIgnoreCase)).ToList();
             return data;
         }
 

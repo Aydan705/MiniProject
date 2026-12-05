@@ -14,5 +14,6 @@ namespace Service.Services.IServices
         List<Product> SortProductsByPrice();
         bool HasProductsInCategory(int categoryId);
         void DeleteProductsInCategory(int categoryId);
+        bool ExistsById(int? id);
     }
 }

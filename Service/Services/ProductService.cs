@@ -65,6 +65,7 @@ namespace Service.Services
                 existingProduct.Name = product.Name;
                 existingProduct.Price = product.Price;
                 existingProduct.CategoryId = product.CategoryId;
+                existingProduct.Category = product.Category;
                 _productRepository.Update(existingProduct);
             }
         }
@@ -144,6 +145,13 @@ namespace Service.Services
                 _productRepository.Delete(product);
             }
         }
-
+        public bool ExistsById(int? id)
+        {
+            if (id == null)
+            {
+                throw new ArgumentNullException(nameof(id), "ProductId has not been entered.");
+            }
+            return _productRepository.GetAll().Any(product => product.Id == id.Value);
+        }
     }
 }
