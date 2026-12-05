@@ -1,19 +1,25 @@
 ﻿using ProjectC_.Controllers;
 using Service.Helpers.Enums;
 using Service.Services;
+using System.Xml.Linq;
 
 //CategoryController categoryController = new CategoryController();
 //ProductController productController = new ProductController();
 
 var categoryService = new CategoryService();
-var categoryController = new CategoryController(categoryService);
-var productController = new ProductController(categoryService);
+var productService = new ProductService();
+var categoryController = new CategoryController(categoryService, productService);
+var productController = new ProductController(categoryService, productService);
 while (true)
 {
     GetMainMenu();
     Console.Write("Please select an option: ");
-
-    if (!int.TryParse(Console.ReadLine().Trim(), out int mainOption))
+    var mainInput = Console.ReadLine();
+    if (mainInput is null)
+    {
+        return;
+    }
+    if (!int.TryParse(mainInput, out int mainOption))
     {
         Console.WriteLine("Please enter a valid number.");
         continue;
@@ -36,7 +42,13 @@ while (true)
             {
                 GetCategoryMenu();
                 Console.Write("Please select an option: ");
-                if (!int.TryParse(Console.ReadLine().Trim(), out int categoryOption))
+                var input = Console.ReadLine();
+                if (input is null)
+                {
+                    Console.WriteLine("Input cannot be null.");
+                    break;
+                }
+                if (!int.TryParse(input.Trim(), out int categoryOption))
                 {
                     Console.WriteLine("Please enter a valid number.");
                     continue;
@@ -66,7 +78,11 @@ while (true)
                         }
                         break;
                     case (int)CategoryOperations.GetById:
-                        categoryController.GetById();
+                        var foundCategory = categoryController.GetById();
+                        if (foundCategory is not null)
+                        {
+                            Console.WriteLine($"Id: {foundCategory.Id}, Name: {foundCategory.Name}");
+                        }
                         break;
                     case (int)CategoryOperations.Update:
                         categoryController.Update();
@@ -84,10 +100,6 @@ while (true)
                         {
                             Console.WriteLine($"Id: {searchedCategory.Id}, Name: {searchedCategory.Name}");
                         }
-                        else
-                        {
-                            Console.WriteLine("No category found with the given name.");
-                        }
                         break;
                     case 8:
                         break;
@@ -101,7 +113,13 @@ while (true)
             {
                 GetProductMenu();
                 Console.Write("Please select an option: ");
-                if (!int.TryParse(Console.ReadLine().Trim(), out int productOption))
+                var input = Console.ReadLine();
+                if (input is null)
+                {
+                    Console.WriteLine("Input cannot be null.");
+                    break;
+                }
+                if (!int.TryParse(input.Trim(), out int productOption))
                 {
                     Console.WriteLine("Please enter a valid number.");
                     continue;
@@ -131,7 +149,11 @@ while (true)
                         }
                         break;
                     case (int)ProductOperations.GetById:
-                        productController.GetById();
+                        var foundProduct = productController.GetById();
+                        if (foundProduct is not null)
+                        {
+                            Console.WriteLine($"Id: {foundProduct.Id}, Name: {foundProduct.Name}, Price: {foundProduct.Price}, CategoryId: {foundProduct.CategoryId}");
+                        }
                         break;
                     case (int)ProductOperations.Update:
                         productController.Update();

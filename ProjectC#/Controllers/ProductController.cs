@@ -8,9 +8,9 @@ namespace ProjectC_.Controllers
     {
         private readonly IProductService _productService;
         private readonly ICategoryService _categoryService;
-        public ProductController(ICategoryService categoryService)
+        public ProductController(ICategoryService categoryService, IProductService productService)
         {
-            _productService = new ProductService();
+            _productService = productService;
             _categoryService = categoryService;
         }
         public void Create()

@@ -103,5 +103,10 @@ namespace Service.Services
                 _categoryRepository.Update(existingCategory);
             }
         }
+        public bool ExistsByName(string name)
+        {
+            return _categoryRepository.GetAll().Any(category =>
+                string.Equals(category.Name, name, StringComparison.OrdinalIgnoreCase));
+        }
     }   
 }

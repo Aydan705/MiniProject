@@ -105,9 +105,9 @@ namespace Service.Services
             {
                 throw new ArgumentException("Category name cannot be null or empty.", nameof(categoryName));
             }
-            else if (categoryName.Length < 3)
+            else if (categoryName.Length < 2)
             {
-                throw new ArgumentException("Category name must be at least 3 characters long.", nameof(categoryName));
+                throw new ArgumentException("Category name must be at least 2 characters long.", nameof(categoryName));
             }
             var products = _productRepository.FilterProductsByCategoryName(categoryName);
             if (products == null || products.Count == 0)
@@ -126,7 +126,24 @@ namespace Service.Services
             }
             return products;
         }
+        public bool HasProductsInCategory(int categoryId)
+        {
+            var products = _productRepository.GetAll();
+            return products.Any(p => p.CategoryId == categoryId);
+        }
+        public void DeleteProductsInCategory(int categoryId)
+        {
+            var products = _productRepository.GetAll();
+            var productsInCategory = products.Where(p => p.CategoryId == categoryId).ToList();
+            if (productsInCategory.Count == 0)
+            {
+                throw new NotFoundException($"No products found in category with Id {categoryId}.");
+            }
+            foreach (var product in productsInCategory)
+            {
+                _productRepository.Delete(product);
+            }
+        }
 
-        
     }
 }

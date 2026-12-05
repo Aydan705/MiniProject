@@ -1,26 +1,57 @@
 ﻿using Domain.Entities;
+using Service.Helpers.Exceptions;
 using Service.Services;
 using Service.Services.IServices;
+using System.Xml.Linq;
 
 namespace ProjectC_.Controllers
 {
     public class CategoryController
     {
         private readonly ICategoryService _categoryService;
-        public CategoryController(ICategoryService categoryService)
+        private readonly IProductService _productService;
+        public CategoryController(ICategoryService categoryService, IProductService productService)
         {
             _categoryService = categoryService;
+            _productService = productService;
         }
 
         public void Create()
         {
             try
             {
-                Console.WriteLine("Please enter Category Name");
+                string? name;
+                while (true)
+                {
+                    Console.Write("Please enter Category Name: ");
+                    name = Console.ReadLine();
 
-                var name = Console.ReadLine();
+                    if (name is null)
+                    {
+                        return;
+                    }
 
-                _categoryService.Create(new Category { Name = name});
+                    if (string.IsNullOrWhiteSpace(name))
+                    {
+                        Console.WriteLine("Category name cannot be empty.");
+                        continue;
+                    }
+                    //name = string.Join(" ", name.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+                    name = string.Join(" ", name.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    if (name.Count(char.IsLetter) < 2)
+                    {
+                        Console.WriteLine("Category name must contain at least 2 letters.");
+                        continue;
+                    }
+
+                    if (_categoryService.ExistsByName(name))
+                    {
+                        Console.WriteLine("Category with this name already exists.");
+                        continue;
+                    }
+                    break;
+                }
+                _categoryService.Create(new Category { Name = name });
 
                 Console.WriteLine("Category created successfully.");
             }
@@ -33,11 +64,41 @@ namespace ProjectC_.Controllers
         {
             try
             {
-                if (!ConsoleInputHelper.TryReadPositiveId("Enter the category ID to delete (0 to go back): ", out int categoryId))
+                //int categoryId;
+                if (!ConsoleInputHelper.TryReadPositiveIdOrCancel("Enter the category ID to delete (0 to go back): ", out int categoryId))
                 {
                     return;
                 }
+                _categoryService.GetById(categoryId);
+                if (_productService.HasProductsInCategory(categoryId))
+                {
+                    Console.WriteLine("This category has products.");
+                    Console.WriteLine("1. Delete the category and all its products");
+                    Console.WriteLine("0. Cancel");
+
+                    while (true)
+                    {
+                        Console.Write("Please select an option: ");
+                        var choice = Console.ReadLine()?.Trim();
+
+                        if (choice is null || choice == "0")
+                        {
+                            return;
+                        }
+
+                        if (choice == "1")
+                        {
+                            break;
+                        }
+
+                        Console.WriteLine("Please enter 0 or 1.");
+                    }
+
+                    _productService.DeleteProductsInCategory(categoryId);
+                }
+
                 _categoryService.Delete(categoryId);
+                Console.WriteLine("Category deleted successfully.");
             }
             catch (Exception ex)
             {
@@ -48,8 +109,9 @@ namespace ProjectC_.Controllers
         {
             try
             {
-                if (!ConsoleInputHelper.TryReadPositiveId("Enter the category ID to get (0 to go back): ", out int categoryId))
+                if (!ConsoleInputHelper.TryReadPositiveIdOrCancel("Enter the category ID to get (0 to go back): ", out int categoryId))
                 {
+                    
                     return null;
                 }
                 return _categoryService.GetById(categoryId);
@@ -67,9 +129,9 @@ namespace ProjectC_.Controllers
             {
                 return _categoryService.GetAll();
             }
-            catch(Exception ex)
+            catch (NotFoundException ex)
             {
-                Console.WriteLine($"Error retrieving categories: {ex.Message}");
+                Console.WriteLine(ex.Message);
                 return new List<Category>();
             }
         }
@@ -77,12 +139,51 @@ namespace ProjectC_.Controllers
         {
             try
             {
-                if (!ConsoleInputHelper.TryReadPositiveId("Enter the category ID to update: ", out int categoryId))
+                if (!ConsoleInputHelper.TryReadPositiveIdOrCancel("Enter the category ID to update: ", out int categoryId))
                 {
                     return;
                 }
-                Console.WriteLine("Please enter the new name for the category");
-                var name = Console.ReadLine();
+
+                //var name = Console.ReadLine();
+                var existingCategory = _categoryService.GetById(categoryId);
+                string? name;
+                while (true)
+                {
+                    Console.WriteLine("Please enter the new name for the category");
+                    name = Console.ReadLine();
+
+                    if (name is null)
+                    {
+                        return;
+                    }
+                    if (name.Length == 0)
+                    {
+                        Console.WriteLine("No changes made.");
+                        return;
+                    }
+                    name = string.Join(" ", name.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+
+                    if (string.IsNullOrWhiteSpace(name))
+                    {
+                        Console.WriteLine("Category name cannot be empty.");
+                        continue;
+                    }
+                    //name = string.Join(" ", name.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+                    if (name.Count(char.IsLetter) < 2)
+                    {
+                        Console.WriteLine("Category name must contain at least 2 letters.");
+                        continue;
+                    }
+
+                    //if (_categoryService.ExistsByName(name))
+                    if (!string.Equals(existingCategory.Name, name, StringComparison.OrdinalIgnoreCase)
+                        && _categoryService.ExistsByName(name))
+                    {
+                        Console.WriteLine("Category with this name already exists.");
+                        continue;
+                    }
+                    break;
+                }
                 Category category = new Category { Name = name };
                 _categoryService.Update(categoryId, category);
             }
@@ -95,8 +196,24 @@ namespace ProjectC_.Controllers
         {
             try
             {
-                Console.WriteLine("Please enter the category name to search for:");
-                var name = Console.ReadLine();
+                string? name;
+                while (true)
+                {
+                    Console.Write("Please enter the category name to search for:");
+                    name = Console.ReadLine();
+
+                    if (name is null)
+                    {
+                        return null;
+                    }
+                    if (string.IsNullOrWhiteSpace(name))
+                    {
+                        Console.WriteLine("Category name cannot be empty.");
+                        continue;
+                    }
+                    name = string.Join(" ", name.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    break;
+                }
                 return _categoryService.SearchCategoriesByName(name);
             }
             catch (Exception ex)
@@ -111,9 +228,9 @@ namespace ProjectC_.Controllers
             {
                 return _categoryService.SortCategoriesByName();
             }
-            catch (Exception ex)
+            catch (NotFoundException ex)
             {
-                Console.WriteLine($"Error sorting categories: {ex.Message}");
+                Console.WriteLine(ex.Message);
                 return new List<Category>();
             }
         }
