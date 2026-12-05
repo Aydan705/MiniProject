@@ -13,5 +13,6 @@ namespace Service.Services.IServices
         Category SearchCategoriesByName(string name);
 
         bool ExistsByName(string name);
+        bool ExistsById(int? id);
     }
 }

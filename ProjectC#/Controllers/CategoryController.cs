@@ -1,8 +1,6 @@
 ﻿using Domain.Entities;
 using Service.Helpers.Exceptions;
-using Service.Services;
 using Service.Services.IServices;
-using System.Xml.Linq;
 
 namespace ProjectC_.Controllers
 {

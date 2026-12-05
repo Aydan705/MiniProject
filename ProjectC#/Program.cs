@@ -161,11 +161,11 @@ while (true)
                     case (int)ProductOperations.SearchByName:
                         var searchedProducts = productController.SearchProductsByName();
 
-                        if (searchedProducts == null || searchedProducts.Count == 0)
-                        {
-                            Console.WriteLine("No product found with the given name.");
-                            break;
-                        }
+                        //if (searchedProducts == null || searchedProducts.Count == 0)
+                        //{
+                        //    Console.WriteLine("No product found with the given name.");
+                        //    break;
+                        //}
 
                         foreach (var product in searchedProducts)
                         {

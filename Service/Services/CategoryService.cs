@@ -108,5 +108,13 @@ namespace Service.Services
             return _categoryRepository.GetAll().Any(category =>
                 string.Equals(category.Name, name, StringComparison.OrdinalIgnoreCase));
         }
+        public bool ExistsById(int? id)
+        {
+            if (id == null)
+            {
+                throw new ArgumentNullException(nameof(id), "CategoryId has not been entered.");
+            }
+            return _categoryRepository.GetAll().Any(category => category.Id == id.Value);
+        }
     }   
 }
