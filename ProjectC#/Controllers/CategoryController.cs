@@ -62,7 +62,7 @@ namespace ProjectC_.Controllers
         {
             try
             {
-                //int categoryId;
+                PrintCategories();
                 if (!ConsoleInputHelper.TryReadPositiveIdOrCancel("Enter the category ID to delete (0 to go back): ", out int categoryId))
                 {
                     return;
@@ -137,12 +137,12 @@ namespace ProjectC_.Controllers
         {
             try
             {
+                PrintCategories();
                 if (!ConsoleInputHelper.TryReadPositiveIdOrCancel("Enter the category ID to update: ", out int categoryId))
                 {
                     return;
                 }
 
-                //var name = Console.ReadLine();
                 var existingCategory = _categoryService.GetById(categoryId);
                 string? name;
                 while (true)
@@ -174,10 +174,18 @@ namespace ProjectC_.Controllers
                     }
 
                     //if (_categoryService.ExistsByName(name))
-                    if (!string.Equals(existingCategory.Name, name, StringComparison.OrdinalIgnoreCase)
-                        && _categoryService.ExistsByName(name))
+                    //if (!string.Equals(existingCategory.Name, name, StringComparison.OrdinalIgnoreCase)
+                    //    && _categoryService.ExistsByName(name))
+                    //{
+                    //    Console.WriteLine("Category with this name already exists.");
+                    //    continue;
+                    //}
+
+                    if (_categoryService.ExistsByName(name))
                     {
-                        Console.WriteLine("Category with this name already exists.");
+                        Console.WriteLine(
+                            "Category with this name already exists. " +
+                            "Press Enter to keep the current name.");
                         continue;
                     }
                     break;
@@ -230,6 +238,16 @@ namespace ProjectC_.Controllers
             {
                 Console.WriteLine(ex.Message);
                 return new List<Category>();
+            }
+        }
+        public void PrintCategories()
+        {
+            var categories = GetAll();
+            Console.WriteLine("Available categories : ");
+            Console.WriteLine("Categories:");
+            foreach (var category in categories)
+            {
+                Console.WriteLine($"ID: {category.Id}, Name: {category.Name}");
             }
         }
     }

@@ -15,5 +15,6 @@ namespace Service.Services.IServices
         bool HasProductsInCategory(int categoryId);
         void DeleteProductsInCategory(int categoryId);
         bool ExistsById(int? id);
+        bool ExistsByName(string name);
     }
 }

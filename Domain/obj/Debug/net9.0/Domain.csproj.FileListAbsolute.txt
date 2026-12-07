@@ -22,3 +22,15 @@ C:\Users\Asus Vivobook\Desktop\MiniProject\Domain\obj\Debug\net9.0\Domain.dll
 C:\Users\Asus Vivobook\Desktop\MiniProject\Domain\obj\Debug\net9.0\refint\Domain.dll
 C:\Users\Asus Vivobook\Desktop\MiniProject\Domain\obj\Debug\net9.0\Domain.pdb
 C:\Users\Asus Vivobook\Desktop\MiniProject\Domain\obj\Debug\net9.0\ref\Domain.dll
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\bin\Debug\net9.0\Domain.deps.json
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\bin\Debug\net9.0\Domain.dll
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\bin\Debug\net9.0\Domain.pdb
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\obj\Debug\net9.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\obj\Debug\net9.0\Domain.AssemblyInfoInputs.cache
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\obj\Debug\net9.0\Domain.AssemblyInfo.cs
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\obj\Debug\net9.0\Domain.csproj.CoreCompileInputs.cache
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\obj\Debug\net9.0\Domain.sourcelink.json
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\obj\Debug\net9.0\Domain.dll
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\obj\Debug\net9.0\refint\Domain.dll
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\obj\Debug\net9.0\Domain.pdb
+C:\Users\aydannm\Desktop\Tse101\MiniProject\MiniProject\Domain\obj\Debug\net9.0\ref\Domain.dll

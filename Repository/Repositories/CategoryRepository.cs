@@ -7,7 +7,7 @@ namespace Repository.Repositories
     {
         public Category SearchCategoriesByName(string name)
         {
-            var data = GetAll().FirstOrDefault(x => x.Name.ToLower() == name.ToLower());
+            var data = GetAll().FirstOrDefault(x => x.Name.ToLower().Contains(name.ToLower()));
             return data;
         }
 

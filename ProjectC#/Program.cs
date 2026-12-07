@@ -1,4 +1,5 @@
-﻿using ProjectC_.Controllers;
+﻿using Domain.Entities;
+using ProjectC_.Controllers;
 using Service.Helpers.Enums;
 using Service.Services;
 using System.Xml.Linq;
@@ -136,8 +137,17 @@ while (true)
                 switch (productOption)
                 {
                     case (int)ProductOperations.Create:
+                        if (!categoryController.GetAll().Any())
+                        {
+                            Console.WriteLine("To create a product, you must first create a category.");
+                            categoryController.Create();
+                            break;
+                        }
+
                         productController.Create();
                         break;
+                    //productController.Create();
+                    //break;
                     case (int)ProductOperations.Delete:
                         productController.Delete();
                         break;
@@ -145,14 +155,14 @@ while (true)
                         var products = productController.GetAll();
                         foreach (var product in products)
                         {
-                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Price: {product.Price}, CategoryId: {product.CategoryId}");
+                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}");
                         }
                         break;
                     case (int)ProductOperations.GetById:
                         var foundProduct = productController.GetById();
                         if (foundProduct is not null)
                         {
-                            Console.WriteLine($"Id: {foundProduct.Id}, Name: {foundProduct.Name}, Price: {foundProduct.Price}, CategoryId: {foundProduct.CategoryId}");
+                            Console.WriteLine($"Id: {foundProduct.Id}, Name: {foundProduct.Name}, Count: {foundProduct.Count}, Price: {foundProduct.Price}, CategoryId: {foundProduct.CategoryId}");
                         }
                         break;
                     case (int)ProductOperations.Update:
@@ -161,16 +171,10 @@ while (true)
                     case (int)ProductOperations.SearchByName:
                         var searchedProducts = productController.SearchProductsByName();
 
-                        //if (searchedProducts == null || searchedProducts.Count == 0)
-                        //{
-                        //    Console.WriteLine("No product found with the given name.");
-                        //    break;
-                        //}
-
                         foreach (var product in searchedProducts)
                         {
                             Console.WriteLine(
-                                $"Id: {product.Id}, Name: {product.Name}, " +
+                                $"Id: {product.Id}, Name: {product.Name}, Count {product.Count} " +
                                 $"Price: {product.Price}, CategoryId: {product.CategoryId}");
                         }
                         break;
@@ -178,14 +182,14 @@ while (true)
                         var filteredProducts = productController.FilterProductsByCategoryName();
                         foreach (var product in filteredProducts)
                         {
-                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Price: {product.Price}, CategoryId: {product.CategoryId}");
+                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}");
                         }
                         break;
                     case (int)ProductOperations.SortByPrice:
                         var sortedProducts = productController.SortProductsByPrice();
                         foreach (var product in sortedProducts)
                         {
-                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Price: {product.Price}, CategoryId: {product.CategoryId}");
+                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}");
                         }
                         break;
                     case 9:

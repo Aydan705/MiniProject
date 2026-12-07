@@ -38,8 +38,41 @@ namespace ProjectC_.Controllers
                         Console.WriteLine("Product name must contain at least 3 letters. Please try again.");
                         continue;
                     }
+                    if (_productService.ExistsByName(name))
+                    {
+                        Console.WriteLine("Product with this name already exists.");
+                        continue;
+                    }
                     break;
                 }
+                int count;
+                while (true) {
+                    Console.WriteLine("Please enter Product Count");
+                    var countInput = Console.ReadLine();
+                    if (countInput is null)
+                    {
+                        Console.WriteLine("Input cannot be empty.");
+                        return;
+                    }
+                    if (string.IsNullOrWhiteSpace(countInput))
+                    {
+                        Console.WriteLine("Count cannot be empty. Please try again.");
+                        continue;
+                    }
+                    if (!int.TryParse(countInput, out int countValue))
+                    {
+                        Console.WriteLine("Invalid count format. Please try again.");
+                        continue;
+                    }
+                    if (countValue < 0)
+                    {
+                        Console.WriteLine("Count cannot be negative. Please try again.");
+                        continue;
+                    }
+                    count = countValue;
+                    break;
+                }
+
                 decimal price;
                 while (true)
                 {
@@ -102,7 +135,7 @@ namespace ProjectC_.Controllers
                     break;
                 }
                 var category = _categoryService.GetById(categoryId);
-                _productService.Create(new Product { Name = name, Price = price, CategoryId = categoryId, Category = category });
+                _productService.Create(new Product { Name = name,Count = count, Price = price, CategoryId = categoryId, Category = category });
                 Console.WriteLine("Product created successfully.");
                 
             }
@@ -115,6 +148,7 @@ namespace ProjectC_.Controllers
         {
             try
             {
+                PrintProducts();
                 if (!ConsoleInputHelper.TryReadPositiveIdOrCancel("Enter the product ID to delete (0 to go back): ", out int productId))
                 {
                     return;
@@ -136,6 +170,7 @@ namespace ProjectC_.Controllers
         {
             try
             {
+                PrintProducts();
                 if (!ConsoleInputHelper.TryReadPositiveIdOrCancel("Enter the product ID to update (0 to go back): ", out int productId))
                 {
                     return;
@@ -172,6 +207,51 @@ namespace ProjectC_.Controllers
                         Console.WriteLine("Product name must contain at least 3 letters. Please try again.");
                         continue;
                     }
+                    //if (!string.Equals(existingProduct.Name, name, StringComparison.OrdinalIgnoreCase) && _productService.ExistsByName(name))
+                    //{
+                    //    Console.WriteLine("Product with this name already exists.");
+                    //    continue;
+                    //}
+                    if (_productService.ExistsByName(name))
+                    {
+                        Console.WriteLine(
+                            "Product with this name already exists. " +
+                            "Press Enter to keep the current name.");
+                        continue;
+                    }
+                    break;
+                }
+                int count;
+                while (true)
+                {
+                    Console.WriteLine("Please enter new Product Count");
+                    var countInput = Console.ReadLine();
+                    if (countInput is null)
+                    {
+                        Console.WriteLine("Input cannot be empty.");
+                        return;
+                    }
+                    if (countInput.Length == 0)
+                    {
+                        count = existingProduct.Count;
+                        break;
+                    }
+                    if (string.IsNullOrWhiteSpace(countInput))
+                    {
+                        Console.WriteLine("Count cannot be empty. Please try again.");
+                        continue;
+                    }
+                    if (!int.TryParse(countInput, out int countValue))
+                    {
+                        Console.WriteLine("Invalid count format. Please try again.");
+                        continue;
+                    }
+                    if (countValue < 0)
+                    {
+                        Console.WriteLine("Count cannot be negative. Please try again.");
+                        continue;
+                    }
+                    count = countValue;
                     break;
                 }
                 decimal price;
@@ -247,7 +327,7 @@ namespace ProjectC_.Controllers
                     break;
                 }
                 Category category = _categoryService.GetById(categoryId);
-                _productService.Update(productId, new Product { Name = name, Price = price, CategoryId = categoryId, Category = category });
+                _productService.Update(productId, new Product { Name = name, Count = count, Price = price, CategoryId = categoryId, Category = category });
             }
             catch (Exception ex)
             {
@@ -286,8 +366,6 @@ namespace ProjectC_.Controllers
         {
             try
             {
-                //Console.WriteLine("Please enter the product name to search");
-                //string name = Console.ReadLine();
                 string? name;
                 while (true)
                 {
@@ -360,5 +438,27 @@ namespace ProjectC_.Controllers
                 return new List<Product>();
             }
         }
+        private void PrintProducts()
+        {
+            var products = _productService.GetAll();
+
+            Console.WriteLine("Available products : ");
+            foreach (var product in products)
+            {
+                Console.WriteLine(
+                    $"Id: {product.Id}, Name: {product.Name}, " +
+                    $"Count: {product.Count}, Price: {product.Price}, " +
+                    $"CategoryId: {product.CategoryId}");
+            }
+        }
+        //private void PrintCategories()
+        //{
+        //    Console.WriteLine("Available categories : ");
+        //    var categories = _categoryService.GetAll();
+        //    foreach (var category in categories)
+        //    {
+        //        Console.WriteLine($"Id: {category.Id}, Name: {category.Name}");
+        //    }
+        //}
     }
 }

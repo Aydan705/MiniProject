@@ -63,6 +63,7 @@ namespace Service.Services
             else
             {
                 existingProduct.Name = product.Name;
+                existingProduct.Count = product.Count;
                 existingProduct.Price = product.Price;
                 existingProduct.CategoryId = product.CategoryId;
                 existingProduct.Category = product.Category;
@@ -89,10 +90,10 @@ namespace Service.Services
             {
                 throw new ArgumentException("Product name cannot be null or empty.", nameof(name));
             }
-            else if (name.Length < 3)
-            {
-                throw new ArgumentException("Product name must be at least 3 characters long.", nameof(name));
-            }
+            //else if (name.Length < 3)
+            //{
+            //    throw new ArgumentException("Product name must be at least 3 characters long.", nameof(name));
+            //}
             var products = _productRepository.SearchProductsByName(name);
             if (products == null || products.Count == 0)
             {
@@ -152,6 +153,11 @@ namespace Service.Services
                 throw new ArgumentNullException(nameof(id), "ProductId has not been entered.");
             }
             return _productRepository.GetAll().Any(product => product.Id == id.Value);
+        }
+        public bool ExistsByName(string name)
+        {
+            return _productRepository.GetAll().Any(product =>
+                string.Equals(product.Name, name, StringComparison.OrdinalIgnoreCase));
         }
     }
 }
