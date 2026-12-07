@@ -1,11 +1,6 @@
-﻿using Domain.Entities;
-using ProjectC_.Controllers;
+﻿using ProjectC_.Controllers;
 using Service.Helpers.Enums;
 using Service.Services;
-using System.Xml.Linq;
-
-//CategoryController categoryController = new CategoryController();
-//ProductController productController = new ProductController();
 
 var categoryService = new CategoryService();
 var productService = new ProductService();
@@ -13,7 +8,9 @@ var categoryController = new CategoryController(categoryService, productService)
 var productController = new ProductController(categoryService, productService);
 while (true)
 {
+    Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
     GetMainMenu();
+    Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
     Console.Write("Please select an option: ");
     var mainInput = Console.ReadLine();
     if (mainInput is null)
@@ -41,7 +38,9 @@ while (true)
         case 1:
             while (true)
             {
+                Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
                 GetCategoryMenu();
+                Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
                 Console.Write("Please select an option: ");
                 var input = Console.ReadLine();
                 if (input is null)
@@ -75,14 +74,14 @@ while (true)
                         var categories = categoryController.GetAll();
                         foreach (var category in categories)
                         {
-                            Console.WriteLine($"Id: {category.Id}, Name: {category.Name}");
+                            Console.WriteLine($"Id: {category.Id}, Name: {category.Name}, Created Time: {category.CreatedTime}");
                         }
                         break;
                     case (int)CategoryOperations.GetById:
                         var foundCategory = categoryController.GetById();
                         if (foundCategory is not null)
                         {
-                            Console.WriteLine($"Id: {foundCategory.Id}, Name: {foundCategory.Name}");
+                            Console.WriteLine($"Id: {foundCategory.Id}, Name: {foundCategory.Name}, Created Time: {foundCategory.CreatedTime}");
                         }
                         break;
                     case (int)CategoryOperations.Update:
@@ -92,14 +91,18 @@ while (true)
                         var sortedCategories = categoryController.SortCategoriesByName();
                         foreach (var category in sortedCategories)
                         {
-                            Console.WriteLine($"Id: {category.Id}, Name: {category.Name}");
+                            Console.WriteLine($"Id: {category.Id}, Name: {category.Name}, Created Time: {category.CreatedTime}");
                         }
                         break;
                     case (int)CategoryOperations.SearchByName:
                         var searchedCategory = categoryController.SearchCategoriesByName();
-                        if (searchedCategory != null)
+                        //if (searchedCategory != null)
+                        //{
+                        //    Console.WriteLine($"Id: {searchedCategory.Id}, Name: {searchedCategory.Name}");
+                        //}
+                        foreach (var category in searchedCategory)
                         {
-                            Console.WriteLine($"Id: {searchedCategory.Id}, Name: {searchedCategory.Name}");
+                            Console.WriteLine($"Id: {category.Id}, Name: {category.Name}, Created Time: {category.CreatedTime}");
                         }
                         break;
                     case 8:
@@ -112,7 +115,9 @@ while (true)
         case 2:
             while (true)
             {
+                Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
                 GetProductMenu();
+                Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
                 Console.Write("Please select an option: ");
                 var input = Console.ReadLine();
                 if (input is null)
@@ -155,14 +160,14 @@ while (true)
                         var products = productController.GetAll();
                         foreach (var product in products)
                         {
-                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}");
+                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}, Created Time: {product.CreatedTime}, Category Name: {product.Category.Name}");
                         }
                         break;
                     case (int)ProductOperations.GetById:
                         var foundProduct = productController.GetById();
                         if (foundProduct is not null)
                         {
-                            Console.WriteLine($"Id: {foundProduct.Id}, Name: {foundProduct.Name}, Count: {foundProduct.Count}, Price: {foundProduct.Price}, CategoryId: {foundProduct.CategoryId}");
+                            Console.WriteLine($"Id: {foundProduct.Id}, Name: {foundProduct.Name}, Count: {foundProduct.Count}, Price: {foundProduct.Price}, CategoryId: {foundProduct.CategoryId}, Created Time: {foundProduct.CreatedTime}, Category Name: {foundProduct.Category.Name}");
                         }
                         break;
                     case (int)ProductOperations.Update:
@@ -175,21 +180,21 @@ while (true)
                         {
                             Console.WriteLine(
                                 $"Id: {product.Id}, Name: {product.Name}, Count {product.Count} " +
-                                $"Price: {product.Price}, CategoryId: {product.CategoryId}");
+                                $"Price: {product.Price}, CategoryId: {product.CategoryId}, Created Time: {product.CreatedTime}, Category Name: {product.Category.Name}");
                         }
                         break;
                     case (int)ProductOperations.FilterByCategoryName:
                         var filteredProducts = productController.FilterProductsByCategoryName();
                         foreach (var product in filteredProducts)
                         {
-                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}");
+                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}, Created Time: {product.CreatedTime}, Category Name: {product.Category.Name}");
                         }
                         break;
                     case (int)ProductOperations.SortByPrice:
                         var sortedProducts = productController.SortProductsByPrice();
                         foreach (var product in sortedProducts)
                         {
-                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}");
+                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}, Created Time : {product.CreatedTime}, Category Name: {product.Category.Name}");
                         }
                         break;
                     case 9:

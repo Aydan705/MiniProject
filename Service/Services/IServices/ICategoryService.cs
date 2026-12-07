@@ -10,7 +10,7 @@ namespace Service.Services.IServices
         Category GetById(int? id);
         List<Category> GetAll();
         List<Category> SortCategoriesByName();
-        Category SearchCategoriesByName(string name);
+        List<Category> SearchCategoriesByName(string name);
 
         bool ExistsByName(string name);
         bool ExistsById(int? id);

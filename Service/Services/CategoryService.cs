@@ -58,14 +58,14 @@ namespace Service.Services
             return data;
         }
 
-        public Category SearchCategoriesByName(string name)
+        public List<Category> SearchCategoriesByName(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
             {
                 throw new ArgumentNullException(nameof(name), "Category name has not been entered.");
             }
             var data = _categoryRepository.SearchCategoriesByName(name);
-            if (data == null)
+            if (data.Count == 0)
             {
                 throw new NotFoundException($"Category with name {name} not found.");
             }

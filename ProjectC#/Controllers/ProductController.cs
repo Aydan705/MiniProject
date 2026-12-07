@@ -135,7 +135,7 @@ namespace ProjectC_.Controllers
                     break;
                 }
                 var category = _categoryService.GetById(categoryId);
-                _productService.Create(new Product { Name = name,Count = count, Price = price, CategoryId = categoryId, Category = category });
+                _productService.Create(new Product { Name = name,Count = count, Price = price, CategoryId = categoryId, Category = category, CreatedTime = DateTime.Now });
                 Console.WriteLine("Product created successfully.");
                 
             }
@@ -327,7 +327,7 @@ namespace ProjectC_.Controllers
                     break;
                 }
                 Category category = _categoryService.GetById(categoryId);
-                _productService.Update(productId, new Product { Name = name, Count = count, Price = price, CategoryId = categoryId, Category = category });
+                _productService.Update(productId, new Product { Name = name, Count = count, Price = price, CategoryId = categoryId, Category = category, CreatedTime = DateTime.Now });
             }
             catch (Exception ex)
             {
@@ -448,17 +448,9 @@ namespace ProjectC_.Controllers
                 Console.WriteLine(
                     $"Id: {product.Id}, Name: {product.Name}, " +
                     $"Count: {product.Count}, Price: {product.Price}, " +
-                    $"CategoryId: {product.CategoryId}");
+                    $"CategoryId: {product.CategoryId}" +
+                    $"Created Time: {product.CreatedTime}");
             }
         }
-        //private void PrintCategories()
-        //{
-        //    Console.WriteLine("Available categories : ");
-        //    var categories = _categoryService.GetAll();
-        //    foreach (var category in categories)
-        //    {
-        //        Console.WriteLine($"Id: {category.Id}, Name: {category.Name}");
-        //    }
-        //}
     }
 }

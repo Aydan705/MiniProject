@@ -49,7 +49,8 @@ namespace ProjectC_.Controllers
                     }
                     break;
                 }
-                _categoryService.Create(new Category { Name = name });
+
+                _categoryService.Create(new Category { Name = name, CreatedTime = DateTime.Now });
 
                 Console.WriteLine("Category created successfully.");
             }
@@ -91,8 +92,9 @@ namespace ProjectC_.Controllers
 
                         Console.WriteLine("Please enter 0 or 1.");
                     }
-
+                    Console.WriteLine("Category and its products deleted successfully.");
                     _productService.DeleteProductsInCategory(categoryId);
+                    Console.WriteLine("");
                 }
 
                 _categoryService.Delete(categoryId);
@@ -190,6 +192,7 @@ namespace ProjectC_.Controllers
                     }
                     break;
                 }
+
                 Category category = new Category { Name = name };
                 _categoryService.Update(categoryId, category);
             }
@@ -198,10 +201,16 @@ namespace ProjectC_.Controllers
                 Console.WriteLine($"Error updating category: {ex.Message}");
             }
         }
-        public Category? SearchCategoriesByName()
+        public List<Category> SearchCategoriesByName()
         {
             try
             {
+                var count = _categoryService.GetAll().Any();
+                if (!count)
+                {
+                    Console.WriteLine("No categories found.");
+                    return new List<Category>();
+                }
                 string? name;
                 while (true)
                 {
@@ -225,7 +234,7 @@ namespace ProjectC_.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine($"Error searching category: {ex.Message}");
-                return null;
+                return new List<Category>();
             }
         }
         public List<Category> SortCategoriesByName()
@@ -247,7 +256,7 @@ namespace ProjectC_.Controllers
             Console.WriteLine("Categories:");
             foreach (var category in categories)
             {
-                Console.WriteLine($"ID: {category.Id}, Name: {category.Name}");
+                Console.WriteLine($"ID: {category.Id}, Name: {category.Name}, Created Time: {category.CreatedTime}  ");
             }
         }
     }
