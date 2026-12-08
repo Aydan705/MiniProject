@@ -36,6 +36,11 @@ namespace ProjectC_.Controllers
                     }
                     //name = string.Join(" ", name.Split(' ', StringSplitOptions.RemoveEmptyEntries));
                     name = string.Join(" ", name.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
+                    if (name.Any(char.IsDigit))
+                    {
+                        Console.WriteLine("Category name cannot contain numbers.");
+                        continue;
+                    }
                     if (name.Count(char.IsLetter) < 2)
                     {
                         Console.WriteLine("Category name must contain at least 2 letters.");
@@ -223,9 +228,13 @@ namespace ProjectC_.Controllers
                     }
                     if (string.IsNullOrWhiteSpace(name))
                     {
-                        Console.WriteLine("Category name cannot be empty.");
-                        continue;
+                        return GetAll();
                     }
+                    //if (string.IsNullOrWhiteSpace(name))
+                    //{
+                    //    Console.WriteLine("Category name cannot be empty.");
+                    //    continue;
+                    //}
                     name = string.Join(" ", name.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     break;
                 }

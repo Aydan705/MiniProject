@@ -64,7 +64,7 @@ namespace ProjectC_.Controllers
                         Console.WriteLine("Invalid count format. Please try again.");
                         continue;
                     }
-                    if (countValue < 0)
+                    if (countValue < 0 || (countValue == 0 && countInput.TrimStart().StartsWith('-')))
                     {
                         Console.WriteLine("Count cannot be negative. Please try again.");
                         continue;
@@ -246,7 +246,7 @@ namespace ProjectC_.Controllers
                         Console.WriteLine("Invalid count format. Please try again.");
                         continue;
                     }
-                    if (countValue < 0)
+                    if (countValue < 0 || (countValue == 0 && countInput.TrimStart().StartsWith('-')))
                     {
                         Console.WriteLine("Count cannot be negative. Please try again.");
                         continue;
@@ -378,9 +378,13 @@ namespace ProjectC_.Controllers
                     }
                     if (string.IsNullOrWhiteSpace(name))
                     {
-                        Console.WriteLine("Product name cannot be empty. Please try again.");
-                        continue;
+                        return GetAll();
                     }
+                    //if (string.IsNullOrWhiteSpace(name))
+                    //{
+                    //    Console.WriteLine("Product name cannot be empty. Please try again.");
+                    //    continue;
+                    //}
                     name = string.Join(" ", name.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     
                     break;
