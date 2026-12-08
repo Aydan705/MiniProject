@@ -8,9 +8,12 @@ var categoryController = new CategoryController(categoryService, productService)
 var productController = new ProductController(categoryService, productService);
 while (true)
 {
+    Console.ForegroundColor = ConsoleColor.White;
     Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
     GetMainMenu();
+    Console.ForegroundColor = ConsoleColor.White;
     Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
+    Console.ForegroundColor = ConsoleColor.DarkYellow;
     Console.Write("Please select an option: ");
     var mainInput = Console.ReadLine();
     if (mainInput is null)
@@ -19,11 +22,13 @@ while (true)
     }
     if (!int.TryParse(mainInput, out int mainOption))
     {
+        Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine("Please enter a valid number.");
         continue;
     }
     if (mainOption < 1 || mainOption > 3)
     {
+        Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine("Please select an option from 1 to 3.");
         continue;
     }
@@ -38,23 +43,29 @@ while (true)
         case 1:
             while (true)
             {
+                Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
                 GetCategoryMenu();
+                Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
+                Console.ForegroundColor = ConsoleColor.DarkYellow;
                 Console.Write("Please select an option: ");
                 var input = Console.ReadLine();
                 if (input is null)
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Input cannot be null.");
                     break;
                 }
                 if (!int.TryParse(input.Trim(), out int categoryOption))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Please enter a valid number.");
                     continue;
                 }
                 if (categoryOption < 1 || categoryOption > 8)
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Please select an option from 1 to 8.");
                     continue;
                 }
@@ -74,6 +85,7 @@ while (true)
                         var categories = categoryController.GetAll();
                         foreach (var category in categories)
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
                             Console.WriteLine($"Id: {category.Id}, Name: {category.Name}, Created Time: {category.CreatedTime}");
                         }
                         break;
@@ -81,6 +93,7 @@ while (true)
                         var foundCategory = categoryController.GetById();
                         if (foundCategory is not null)
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
                             Console.WriteLine($"Id: {foundCategory.Id}, Name: {foundCategory.Name}, Created Time: {foundCategory.CreatedTime}");
                         }
                         break;
@@ -91,6 +104,7 @@ while (true)
                         var sortedCategories = categoryController.SortCategoriesByName();
                         foreach (var category in sortedCategories)
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
                             Console.WriteLine($"Id: {category.Id}, Name: {category.Name}, Created Time: {category.CreatedTime}");
                         }
                         break;
@@ -102,6 +116,7 @@ while (true)
                         //}
                         foreach (var category in searchedCategory)
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
                             Console.WriteLine($"Id: {category.Id}, Name: {category.Name}, Created Time: {category.CreatedTime}");
                         }
                         break;
@@ -115,23 +130,29 @@ while (true)
         case 2:
             while (true)
             {
+                Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
                 GetProductMenu();
+                Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine("|||||||||||||||||||||||||||||||||||||||||||||||||||||||||");
+                Console.ForegroundColor = ConsoleColor.DarkYellow;
                 Console.Write("Please select an option: ");
                 var input = Console.ReadLine();
                 if (input is null)
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Input cannot be null.");
                     break;
                 }
                 if (!int.TryParse(input.Trim(), out int productOption))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Please enter a valid number.");
                     continue;
                 }
                 if (productOption < 1 || productOption > 9)
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Please select an option from 1 to 9.");
                     continue;
                 }
@@ -144,6 +165,7 @@ while (true)
                     case (int)ProductOperations.Create:
                         if (!categoryController.GetAll().Any())
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkGreen;
                             Console.WriteLine("To create a product, you must first create a category.");
                             categoryController.Create();
                             break;
@@ -160,6 +182,7 @@ while (true)
                         var products = productController.GetAll();
                         foreach (var product in products)
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
                             Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}, Created Time: {product.CreatedTime}, Category Name: {product.Category.Name}");
                         }
                         break;
@@ -167,6 +190,7 @@ while (true)
                         var foundProduct = productController.GetById();
                         if (foundProduct is not null)
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
                             Console.WriteLine($"Id: {foundProduct.Id}, Name: {foundProduct.Name}, Count: {foundProduct.Count}, Price: {foundProduct.Price}, CategoryId: {foundProduct.CategoryId}, Created Time: {foundProduct.CreatedTime}, Category Name: {foundProduct.Category.Name}");
                         }
                         break;
@@ -178,15 +202,15 @@ while (true)
 
                         foreach (var product in searchedProducts)
                         {
-                            Console.WriteLine(
-                                $"Id: {product.Id}, Name: {product.Name}, Count {product.Count} " +
-                                $"Price: {product.Price}, CategoryId: {product.CategoryId}, Created Time: {product.CreatedTime}, Category Name: {product.Category.Name}");
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
+                            Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count {product.Count} ,Price: {product.Price}, CategoryId: {product.CategoryId}, Created Time: {product.CreatedTime}, Category Name: {product.Category.Name}");
                         }
                         break;
                     case (int)ProductOperations.FilterByCategoryName:
                         var filteredProducts = productController.FilterProductsByCategoryName();
                         foreach (var product in filteredProducts)
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
                             Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}, Created Time: {product.CreatedTime}, Category Name: {product.Category.Name}");
                         }
                         break;
@@ -194,6 +218,7 @@ while (true)
                         var sortedProducts = productController.SortProductsByPrice();
                         foreach (var product in sortedProducts)
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
                             Console.WriteLine($"Id: {product.Id}, Name: {product.Name}, Count: {product.Count}, Price: {product.Price}, CategoryId: {product.CategoryId}, Created Time : {product.CreatedTime}, Category Name: {product.Category.Name}");
                         }
                         break;
@@ -206,14 +231,18 @@ while (true)
 }
 static void GetMainMenu()
 {
+    Console.ForegroundColor = ConsoleColor.DarkYellow;
     Console.WriteLine("Please select an option:");
+    Console.ForegroundColor = ConsoleColor.Magenta;
     Console.WriteLine("1. Category Operations");
     Console.WriteLine("2. Product Operations");
     Console.WriteLine("3. Exit");
 }
 static void GetCategoryMenu()
 {
+    Console.ForegroundColor = ConsoleColor.DarkYellow;
     Console.WriteLine("Please select an option:");
+    Console.ForegroundColor = ConsoleColor.Magenta;
     Console.WriteLine("1. Create Category");
     Console.WriteLine("2. Delete Category");
     Console.WriteLine("3. Get All Categories");
@@ -225,7 +254,9 @@ static void GetCategoryMenu()
 }
 static void GetProductMenu()
 {
+    Console.ForegroundColor = ConsoleColor.DarkYellow;
     Console.WriteLine("Please select an option:");
+    Console.ForegroundColor = ConsoleColor.Magenta;
     Console.WriteLine("1. Create Product");
     Console.WriteLine("2. Delete Product");
     Console.WriteLine("3. Get All Products");

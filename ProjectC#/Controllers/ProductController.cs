@@ -20,26 +20,31 @@ namespace ProjectC_.Controllers
                 string? name;
                 while (true)
                 {
+                    Console.ForegroundColor = ConsoleColor.DarkYellow;
                     Console.WriteLine("Please enter Product Name");
                     name = Console.ReadLine();
                     if(name is null)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Input cannot be empty.");
                         return;
                     }
                     if (string.IsNullOrWhiteSpace(name))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Product name cannot be empty. Please try again.");
                         continue;
                     }
                     name = string.Join(" ", name.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (name.Count(char.IsLetter) < 3)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Product name must contain at least 3 letters. Please try again.");
                         continue;
                     }
                     if (_productService.ExistsByName(name))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Product with this name already exists.");
                         continue;
                     }
@@ -47,25 +52,30 @@ namespace ProjectC_.Controllers
                 }
                 int count;
                 while (true) {
+                    Console.ForegroundColor = ConsoleColor.DarkYellow;
                     Console.WriteLine("Please enter Product Count");
                     var countInput = Console.ReadLine();
                     if (countInput is null)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Input cannot be empty.");
                         return;
                     }
                     if (string.IsNullOrWhiteSpace(countInput))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Count cannot be empty. Please try again.");
                         continue;
                     }
                     if (!int.TryParse(countInput, out int countValue))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Invalid count format. Please try again.");
                         continue;
                     }
                     if (countValue < 0 || (countValue == 0 && countInput.TrimStart().StartsWith('-')))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Count cannot be negative. Please try again.");
                         continue;
                     }
@@ -76,6 +86,7 @@ namespace ProjectC_.Controllers
                 decimal price;
                 while (true)
                 {
+                    Console.ForegroundColor = ConsoleColor.DarkYellow;
                     Console.WriteLine("Please enter Product Price");
                     var priceInput = Console.ReadLine();
                     if (priceInput is null)
@@ -84,6 +95,7 @@ namespace ProjectC_.Controllers
                     }
                     if(string.IsNullOrWhiteSpace(priceInput))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Price cannot be empty. Please try again.");
                         continue;
                     }
@@ -92,11 +104,13 @@ namespace ProjectC_.Controllers
                         CultureInfo.InvariantCulture,
                         out price))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Invalid price format. Use a decimal point, for example 12.50.");
                         continue;
                     }
                     if (price <= 0)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Price must be greater than zero. Please try again.");
                         continue;
                     }
@@ -105,42 +119,51 @@ namespace ProjectC_.Controllers
                 int categoryId;
                 while (true)
                 {
+                    Console.ForegroundColor = ConsoleColor.DarkYellow;
                     Console.WriteLine("Please enter Category Id");
                     var categoryIdInput = Console.ReadLine();
                     if (categoryIdInput is null)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Input cannot be empty.");
                         return;
                     }
                     if (string.IsNullOrWhiteSpace(categoryIdInput))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Category ID cannot be empty. Please try again.");
                         continue;
                     }
                     if (!int.TryParse(categoryIdInput, out categoryId))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Invalid category id format. Please try again.");
                         continue;
                     }
                     if (categoryId <= 0)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Category ID must be a positive integer. Please try again.");
                         continue;
                     }
                     if (!_categoryService.ExistsById(categoryId))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Category with this ID does not exist. Please try again.");
                         continue;
                     }
                     break;
                 }
                 var category = _categoryService.GetById(categoryId);
-                _productService.Create(new Product { Name = name,Count = count, Price = price, CategoryId = categoryId, Category = category, CreatedTime = DateTime.Now });
+                Console.ForegroundColor = ConsoleColor.DarkCyan;
+                _productService.Create(new Product { Name = name, Count = count, Price = price, CategoryId = categoryId, Category = category, CreatedTime = DateTime.Now });
+                Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine("Product created successfully.");
                 
             }
             catch (Exception ex)
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine($"Error creating product: {ex.Message}");
             }
         }
@@ -149,6 +172,7 @@ namespace ProjectC_.Controllers
             try
             {
                 PrintProducts();
+                Console.ForegroundColor = ConsoleColor.DarkGreen;
                 if (!ConsoleInputHelper.TryReadPositiveIdOrCancel("Enter the product ID to delete (0 to go back): ", out int productId))
                 {
                     return;
@@ -156,6 +180,7 @@ namespace ProjectC_.Controllers
                 
                 if(!_productService.ExistsById(productId))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine($"Product with ID {productId} does not exist.");
                     return;
                 }
@@ -163,6 +188,7 @@ namespace ProjectC_.Controllers
             }
             catch (Exception ex)
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine($"Error deleting product: {ex.Message}");
             }
         }
@@ -171,12 +197,14 @@ namespace ProjectC_.Controllers
             try
             {
                 PrintProducts();
+                Console.ForegroundColor = ConsoleColor.DarkGreen;
                 if (!ConsoleInputHelper.TryReadPositiveIdOrCancel("Enter the product ID to update (0 to go back): ", out int productId))
                 {
                     return;
                 }
                 if (!_productService.ExistsById(productId))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine($"Product with ID {productId} does not exist.");
                     return;
                 }
@@ -184,10 +212,12 @@ namespace ProjectC_.Controllers
                 string? name;
                 while (true)
                 {
+                    Console.ForegroundColor = ConsoleColor.DarkYellow;
                     Console.WriteLine("Please enter new Product Name");
                     name = Console.ReadLine();
                     if (name is null)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Input cannot be empty.");
                         return;
                     }
@@ -198,12 +228,14 @@ namespace ProjectC_.Controllers
                     }
                     if (string.IsNullOrWhiteSpace(name))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Product name cannot be empty. Please try again.");
                         continue;
                     }
                     name = string.Join(" ", name.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries));
                     if (name.Count(char.IsLetter) < 3)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Product name must contain at least 3 letters. Please try again.");
                         continue;
                     }
@@ -214,9 +246,8 @@ namespace ProjectC_.Controllers
                     //}
                     if (_productService.ExistsByName(name))
                     {
-                        Console.WriteLine(
-                            "Product with this name already exists. " +
-                            "Press Enter to keep the current name.");
+                        Console.ForegroundColor = ConsoleColor.Blue;
+                        Console.WriteLine("Product with this name already exists. Press Enter to keep the current name.");
                         continue;
                     }
                     break;
@@ -224,10 +255,12 @@ namespace ProjectC_.Controllers
                 int count;
                 while (true)
                 {
+                    Console.ForegroundColor = ConsoleColor.DarkYellow;
                     Console.WriteLine("Please enter new Product Count");
                     var countInput = Console.ReadLine();
                     if (countInput is null)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Input cannot be empty.");
                         return;
                     }
@@ -238,16 +271,19 @@ namespace ProjectC_.Controllers
                     }
                     if (string.IsNullOrWhiteSpace(countInput))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Count cannot be empty. Please try again.");
                         continue;
                     }
                     if (!int.TryParse(countInput, out int countValue))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Invalid count format. Please try again.");
                         continue;
                     }
                     if (countValue < 0 || (countValue == 0 && countInput.TrimStart().StartsWith('-')))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Count cannot be negative. Please try again.");
                         continue;
                     }
@@ -257,10 +293,12 @@ namespace ProjectC_.Controllers
                 decimal price;
                 while (true)
                 {
+                    Console.ForegroundColor = ConsoleColor.DarkYellow;
                     Console.WriteLine("Please enter new Product Price");
                     var priceInput = Console.ReadLine();
                     if (priceInput is null)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Input cannot be empty.");
                         return;
                     }
@@ -271,6 +309,7 @@ namespace ProjectC_.Controllers
                     }
                     if (string.IsNullOrWhiteSpace(priceInput))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Price cannot be empty. Please try again.");
                         continue;
                     }
@@ -279,11 +318,13 @@ namespace ProjectC_.Controllers
                         CultureInfo.InvariantCulture,
                         out price))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Invalid price format. Use a decimal point, for example 12.50.");
                         continue;
                     }
                     if (price <= 0)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Price must be greater than zero. Please try again.");
                         continue;
                     }
@@ -292,10 +333,12 @@ namespace ProjectC_.Controllers
                 int categoryId;
                 while (true)
                 {
+                    Console.ForegroundColor = ConsoleColor.DarkYellow;
                     Console.WriteLine("Please enter new Category Id");
                     var categoryIdInput = Console.ReadLine();
                     if (categoryIdInput is null)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Input cannot be empty.");
                         return;
                     }
@@ -306,31 +349,37 @@ namespace ProjectC_.Controllers
                     }
                     if (string.IsNullOrWhiteSpace(categoryIdInput))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Category ID cannot be empty. Please try again.");
                         continue;
                     }
                     if (!int.TryParse(categoryIdInput, out categoryId))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Invalid category id format. Please try again.");
                         continue;
                     }
                     if (categoryId <= 0)
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Category ID must be a positive integer. Please try again.");
                         continue;
                     }
                     if (!_categoryService.ExistsById(categoryId))
                     {
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Category with this ID does not exist. Please try again.");
                         continue;
                     }
                     break;
                 }
                 Category category = _categoryService.GetById(categoryId);
+                Console.ForegroundColor = ConsoleColor.DarkCyan;
                 _productService.Update(productId, new Product { Name = name, Count = count, Price = price, CategoryId = categoryId, Category = category, CreatedTime = DateTime.Now });
             }
             catch (Exception ex)
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine($"Error updating product: {ex.Message}");
             }
         }
@@ -342,6 +391,7 @@ namespace ProjectC_.Controllers
             }
             catch (Exception ex)
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine($"Error retrieving products: {ex.Message}");
                 return new List<Product>();
             }
