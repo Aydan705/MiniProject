@@ -42,6 +42,11 @@ namespace ProjectC_.Controllers
                         Console.WriteLine("Product name must contain at least 3 letters. Please try again.");
                         continue;
                     }
+                    if (_categoryService.ExistsByName(name))
+                    {
+                        Console.WriteLine("A category with this name already exists. Please enter another product name.");
+                        continue;
+                    }
                     if (_productService.ExistsByName(name))
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
@@ -239,11 +244,11 @@ namespace ProjectC_.Controllers
                         Console.WriteLine("Product name must contain at least 3 letters. Please try again.");
                         continue;
                     }
-                    //if (!string.Equals(existingProduct.Name, name, StringComparison.OrdinalIgnoreCase) && _productService.ExistsByName(name))
-                    //{
-                    //    Console.WriteLine("Product with this name already exists.");
-                    //    continue;
-                    //}
+                    if (_categoryService.ExistsByName(name))
+                    {
+                        Console.WriteLine("A category with this name already exists. Please enter another product name.");
+                        continue;
+                    }
                     if (_productService.ExistsByName(name))
                     {
                         Console.ForegroundColor = ConsoleColor.Blue;
